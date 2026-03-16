@@ -3,7 +3,7 @@
 ### Требования:
 
 python >= 3.12
-
+uv(https://docs.astral.sh/uv/)
 
 ### Установка:
 

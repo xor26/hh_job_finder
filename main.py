@@ -2,8 +2,8 @@ import threading
 import httpx
 from lxml import html
 
+import conf
 from checker import Checker
-from conf import vacancy_search_query
 from saver import Saver
 
 
@@ -19,8 +19,8 @@ def get_links(page_url, links):
 
 
 urls = []
-for page in range(6):
-    url = f"https://spb.hh.ru/search/vacancy?text={vacancy_search_query}&area=2&page={page}"
+for page in range(conf.pages):
+    url = f"https://spb.hh.ru/search/vacancy?text={conf.vacancy_search_query}&area=2&page={page}"
     urls.append(url)
 
 links = {}
