@@ -4,7 +4,7 @@ import webbrowser
 
 
 class Saver:
-    def open_in_browser(self, links: typing.List, delay=1):
+    def open_in_browser(self, links: typing.Dict, delay=1):
         """
         Открывает каждый линк из links в новой вкладке дефолтного браузера
         :param links:

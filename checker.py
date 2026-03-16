@@ -1,32 +1,8 @@
-class Checker:
-    python_positive = [
-        "python",
-        "backend",
-        "back-end",
-        "бэкенд",
-        "backend-разработчик",
-    ]
+import conf
 
-    python_negative = [
-        "qa",
-        "test",
-        "тест",
-        "tester",
-        "devops",
-        "analyst",
-        "аналитик",
-        "1с",
-        "php",
-        "java",
-        "golang",
-        "go ",
-        "c++",
-        "c#",
-        "frontend",
-        "верст",
-        "support",
-    ]
-    allow_false_positive = False
+class Checker:
+    def __init__(self):
+        self.allow_false_positive = False
 
     def is_python_related(self, title: str) -> bool:
         """
@@ -35,10 +11,10 @@ class Checker:
         :return: True если вакансия про питон, False если точно нет. В непонятном случае allow_false_positive
         """
         t = title.lower()
-        if any(word in t for word in self.python_negative):
+        if any(word in t for word in conf.negative):
             return False
 
-        if any(word in t for word in self.python_positive):
+        if any(word in t for word in conf.positive):
             return True
 
         return self.allow_false_positive

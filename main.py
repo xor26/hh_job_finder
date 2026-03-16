@@ -3,6 +3,7 @@ import httpx
 from lxml import html
 
 from checker import Checker
+from conf import vacancy_search_query
 from saver import Saver
 
 
@@ -19,7 +20,7 @@ def get_links(page_url, links):
 
 urls = []
 for page in range(6):
-    url = f"https://spb.hh.ru/search/vacancy?text=Python&area=2&page={page}"
+    url = f"https://spb.hh.ru/search/vacancy?text={vacancy_search_query}&area=2&page={page}"
     urls.append(url)
 
 links = {}
